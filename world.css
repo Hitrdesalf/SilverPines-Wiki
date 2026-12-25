@@ -1,0 +1,131 @@
+/* 全镇地图 */
+.levels main.wrap{padding-top:20px}
+.world{position:relative;isolation:isolate}
+.world-top,.world-bar,.world-buttons,.world-help,.world-find label{display:flex;align-items:center}
+.world-top{gap:22px;margin-bottom:15px}
+.world h1{font-size:clamp(26px,2.4vw,34px);margin-right:auto}
+.jump-rooms{font-size:14px}
+.world-find{position:relative;width:240px;z-index:4}
+.world-find label{border:1px solid #44504c;border-radius:3px;background:#151b1b;padding:6px 10px;gap:8px;color:var(--soft)}
+.world-find label:focus-within{border-color:var(--brass)}
+.world-find input{width:100%;min-width:0;outline:none;border:0;background:none;padding:0;font-size:14px;color:var(--ink)}
+.world-find input::placeholder{color:var(--soft)}
+.world-find svg,.world-buttons svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;flex:none}
+#world-hits{position:absolute;top:calc(100% + 5px);right:0;min-width:100%;width:320px;max-width:90vw;background:#141a1a;border:1px solid #45504e;padding:5px;box-shadow:0 8px 24px #0005;font-size:14px;max-height:min(45vh,372px);overflow:auto}
+#world-hits button{display:flex;gap:8px;justify-content:space-between;align-items:center;width:100%;text-align:left;padding:8px 10px}
+#world-hits button+button{border-top:1px solid #303736}
+#world-hits button:hover,#world-hits button:focus{outline:none;background:#293330;color:var(--brass)}
+#world-hits small{white-space:nowrap;color:var(--brass)}
+#world-hits p{padding:8px}
+.world-board{position:relative;background:#252928;border:1px solid #515752}
+.world-plot{position:relative;aspect-ratio:16/9;overflow:hidden;touch-action:none;user-select:none}
+.world-map{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;outline-offset:-3px}
+.world-map.dragging,.world-map.dragging *{cursor:grabbing}
+.terrain,.world-floor,.world-map[data-stratum]:not([data-stratum=ground]) .landmarks{display:none}
+.world-map[data-stratum=ground] .ground,.world-map[data-stratum=above] .above,.world-map[data-stratum=below] .below,.world-floor.current{display:inline}
+.map-paper,.paper-dirt,.landmarks,.world-lines,.world-doors,.room-names,.floor-change image{pointer-events:none}
+.map-paper>*{mix-blend-mode:multiply}
+.map-paper .ground-only{opacity:.65}
+.world-map:not([data-stratum=ground]) .ground-only{display:none}
+.paper-grain{opacity:var(--grain)}
+.fine-grain,.map-paper .weathering{opacity:var(--detail)}
+.paper-dirt image{opacity:.57;filter:brightness(.93)}
+.paper-dirt [href$="Decal01.webp"]{opacity:.745}
+.paper-dirt [href$="Decal03.webp"]{filter:brightness(.83)}
+.landmarks image{opacity:.94}
+.landmarks .place-lettering,.landmarks [href$="SilverPinesMapDecal.webp"]{opacity:1}
+.landmarks :is([href$="FerryLine.png"],[href$="FerryMapLogo.webp"],[href$="ClinicMapLogo.webp"],[href$="GazetteMapLogo.webp"],[href$="GondolaMapLogo.webp"],[href$="RodneysMapLogo.webp"]){opacity:.78}
+.landmarks :is([href$="DanasAutoMapLogo.webp"],[href$="PharmacyMapLogo.webp"]){opacity:.64}
+.landmarks [href$="TheMinerDinerMapDecal.webp"]{opacity:.706}
+.world-map{--inside-face:#807563;--inside-edge:#46443d;--outside-face:#abaca7;--outside-edge:#8c8b87}
+.world-lines{fill:none;stroke-linejoin:round;stroke-linecap:square}
+.world-room{cursor:pointer;--face:var(--inside-face);--edge:var(--inside-edge)}
+.world-room.outdoor{--face:var(--outside-face);--edge:var(--outside-edge)}
+.rim{fill:var(--edge)}
+.core{fill:var(--face)}
+.shade{fill:url(#StripePatternDarken);mix-blend-mode:multiply}
+.world-room .concealed{fill:transparent}
+.world-room .swim{fill:none;stroke-linecap:round}
+.world-floor.under{display:inline;pointer-events:none}
+.under .world-room{--face:#8e8e8e;--edge:url(#StripePattern)}
+.under .rim{filter:brightness(.472)}
+.under .face{stroke:#8e8e8e}
+.under .edge{stroke:#787878}
+.under :is(.floor-change,.concealed,.world-doors,.dashed,.shade,.swim){display:none}
+.world-room:is(:hover,.located) :is(.core,.concealed){fill:#eccd1a}
+.world-room:is(:hover,.located) .shade{display:none}
+.world-room:is(:hover,.located) .swim{stroke:#eccd1a}
+.floor-change{cursor:pointer;fill:transparent}
+.floor-change:hover rect{fill:#eccd1a}
+.world-map.no-labels :is(.zone-names,.room-names){display:none}
+.world-buttons [data-labels][aria-pressed=true]{color:var(--brass)}
+.zone-link g{transform:scale(var(--zone-scale))}
+.zone-link rect{fill:#1b201ff0;stroke:#b2ad98;stroke-width:.8}
+.zone-link text,.room-names text{font-size:15px;font-weight:500;letter-spacing:1px;text-anchor:middle;fill:#f7eed5}
+html:not(:lang(zh)) .zone-link text{letter-spacing:0}
+html:not(:lang(zh)) .zone-link[href$="郊区"]{transform:translate(480px,1790px)}
+html:not(:lang(zh)) .zone-link[href$="赤熊旅馆"]{transform:translate(1160px,1580px)}
+.zone-link:hover rect,.zone-link:focus-visible rect{fill:#53452a;stroke:#ffe7ad;stroke-width:1.7}
+.zone-link:hover text{fill:#fff}
+.room-names text{fill:#26231c;letter-spacing:0;font-size:14px;paint-order:stroke;stroke:#eee7d7b0;stroke-width:2.5px;stroke-linejoin:round}
+.world-tip{position:absolute;pointer-events:none;white-space:nowrap;font-size:13px;color:#fff2d5;background:#141918f5;padding:6px 11px;border:1px solid #aa9871;border-radius:2px}
+.floor-rail{display:flex;flex-direction:column;position:absolute;top:54%;left:2.2%;transform:translateY(-50%);background:#121817ed;border:1px solid #979682;border-radius:3px;overflow:hidden}
+.floor-rail button{font:600 15px/1 Georgia,serif;color:#dedccf;width:43px;height:clamp(34px,3vw,43px)}
+.floor-rail button+button{border-top:1px solid #434641}
+.floor-rail button:hover,.world-buttons button:hover{background:#393f3c}
+.floor-rail button[aria-pressed=true]{background:#e0c393;color:#211d16}
+.floor-rail button:focus-visible,.world-buttons button:focus-visible{outline-offset:-2px}
+.world-bar{gap:12px;padding-left:15px;justify-content:space-between;background:var(--panel);border:1px solid #454d47;border-top:0}
+.world-status{font-size:14px;line-height:1.5}
+.world-status b{font-size:16px;color:var(--brass);margin-right:15px;font-family:Georgia,serif}
+.world-buttons button{display:grid;place-items:center;width:42px;height:41px;line-height:1;border-left:1px solid #404844;font:20px Arial}
+.world-buttons [data-fit]{font:13px "Segoe UI",sans-serif;width:60px;color:#e0dccd}
+.world-buttons button:disabled{color:#62706c;cursor:default;background:none}
+.world-help{gap:8px 20px;justify-content:space-between;color:var(--soft);font-size:13px;flex-wrap:wrap;margin:12px 0 36px}
+.levels .heading{margin-bottom:14px}
+.levels .heading h2{font-size:clamp(24px,2.1vw,29px);margin:0}
+body:has(.world.expanded){overflow:hidden}
+.world.expanded{display:flex;flex-direction:column;position:fixed;inset:0;z-index:25;background:var(--paper);padding:12px}
+.world.expanded .world-board{display:flex;flex-direction:column;flex:1;min-height:0}
+.world.expanded .world-plot{flex:1;min-height:0;aspect-ratio:auto}
+.world.expanded .world-top{margin:0 0 12px}
+.world.expanded [data-expand]{color:var(--brass);background:#323b38}
+@media(max-width:820px),(max-height:540px){
+  .floor-rail{position:static;flex-direction:row-reverse;transform:none;border:0;border-top:1px solid #545852;border-radius:0}
+  .floor-rail button{flex:1;height:36px}
+  .floor-rail button+button{border-top:0;border-right:1px solid #434641}
+  .world-top{gap:12px}
+  .world.expanded{padding:6px}
+  .world.expanded .world-top{margin:0 0 6px}
+  .world.expanded h1{font-size:21px}
+}
+@media(max-width:570px){
+  .zone-link[href$="西亚科帕山"]{transform:translate(3140px,605px)}
+  .zone-link[href$="警察局"]{transform:translate(3425px,990px)}
+  .zone-link[href$="工会公寓"]{transform:translate(2495px,880px)}
+  .zone-link[href$="闹市区"]{transform:translate(1730px,925px)}
+  .levels main.wrap{padding-top:14px}
+  .world-top{flex-wrap:wrap;gap:9px;margin-bottom:10px}
+  .world-find{order:3;width:100%}
+  #world-hits{width:100%}
+  .world-bar{padding-left:9px;gap:2px}
+  .world-status{font-size:12px;padding-block:4px}
+  .world-status b{margin-right:6px;font-size:14px}
+  .world-buttons button{width:34px;height:40px}
+  .world-buttons [data-fit]{font-size:12px;width:44px}
+  .world-help{font-size:12px;gap:3px;margin:9px 0 25px}
+  .world-tip{font-size:12px}
+}
+@media(max-width:760px){
+  html:not(:lang(zh)) .zone-link[href$="塞兰德广播公司"]{transform:translate(3100px,216px)}
+  html:not(:lang(zh)) .zone-link[href$="西亚科帕山"]{transform:translate(3160px,502px)}
+  html:not(:lang(zh)) .zone-link[href$="警察局"]{transform:translate(3150px,1020px)}
+  html:not(:lang(zh)) .zone-link[href$="工会公寓"]{transform:translate(2750px,760px)}
+  html:not(:lang(zh)) .zone-link[href$="闹市区"]{transform:translate(1385px,855px)}
+  html:not(:lang(zh)) .zone-link[href$="教堂山"]{transform:translate(830px,1160px)}
+  html:not(:lang(zh)) .zone-link[href$="赤熊旅馆"]{transform:translate(1100px,1460px)}
+  html:not(:lang(zh)) .zone-link[href$="郊区"]{transform:translate(665px,1760px)}
+  html:not(:lang(zh)) .zone-link[href$="市政广场"]{transform:translate(2130px,1780px)}
+  html:not(:lang(zh)) .zone-link[href$="下水道"]{transform:translate(2140px,1360px)}
+  html:not(:lang(zh)) .zone-link[href$="河滨"]{transform:translate(3370px,1460px)}
+}
