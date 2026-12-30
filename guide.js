@@ -24,7 +24,7 @@ const searchGroups = {'rooms':'地图','mechanics.html':'游戏机制','player.h
     'mementos.html':'纪念品','records.html':'记录','unused.html':'疑似废案','monsters.html':'怪物'}
 const entries = guideEntries.map(([source,category,path,words,icon],i) => {
     const [title,tag,keywords] = localized ? localePack.lookup[i] : [source,category,words]
-    const group = searchGroups[path.split(/[/#]/)[0]] || category.split(' · ')[0]
+    const group = category.startsWith('疑似废案 ·') ? '疑似废案' : searchGroups[path.split(/[/#]/)[0]] || category.split(' · ')[0]
     return {title,tag,path,icon,group,keywords,heading:simplify(title),label:simplify(tag+title)+' '+simplify(category+source),
         effect:group==='纪念品' ? simplify(keywords.split('\n',1)[0]) : '',
         text:keywords.split('\f').map(simplify)}
@@ -122,7 +122,7 @@ document.addEventListener('focusin',closeResults)
 const quickLinks = findOne('.quick')
 if (quickLinks) {
     function pickPages() {
-        const pages = entries.filter(entry => !entry.path.includes('#'))
+        const pages = entries.filter(entry => entry.group!=='疑似废案' && !entry.path.includes('#'))
         const links = new Map()
         while (links.size < 4) {
             const [{title, tag, path}] = pages.splice(Math.floor(Math.random() * pages.length), 1)

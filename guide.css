@@ -230,6 +230,15 @@ td .badge{margin-left:6px}
 .item-note .badge{padding:3px 10px;font-size:14px}
 .item-note p{margin-top:8px;font-size:14px}
 .archive .heading{margin-bottom:12px}
+.archive .room .desc p{font-size:14px}
+.archive .room .desc small{color:var(--brass)}
+@media(min-width:911px){
+  .archive .roomgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .archive .room .picture{height:128px}
+}
+@media(max-width:550px){
+  .archive .roomgrid{grid-template-columns:1fr}
+}
 .archive-intro{max-width:49em}
 .archive .jumps{margin:22px 0 0;padding:13px 0;border-block:1px solid var(--line);gap:10px 28px}
 .archive .jumps small{margin-left:5px}
